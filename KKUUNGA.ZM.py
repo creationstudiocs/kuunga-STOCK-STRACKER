@@ -40,12 +40,16 @@ st.set_page_config(
 
 # %%
 def connect_db():
-    """Connects to the sqlite database."""
+    """Connects to the SQLite database."""
 
-    DB_FILENAME = Path(__file__).parent / "inventory.db"
+    DB_FILENAME = Path(__file__).parent / "kuunga_inventory.db"
     db_already_exists = DB_FILENAME.exists()
 
-    conn = sqlite3.connect(DB_FILENAME)
+    conn = sqlite3.connect(
+        DB_FILENAME,
+        check_same_thread=False
+    )
+
     db_was_just_created = not db_already_exists
 
     return conn, db_was_just_created
