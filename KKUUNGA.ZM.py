@@ -62,8 +62,8 @@ def initialize_data(conn):
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             PRODUCT TEXT,
             PRICE REAL,
-            units_sold INTEGER,
-            units_left INTEGER,
+            UNITS SOLD INTEGER,
+            UNITS LEFT INTEGER,
             COST PRICE REAL,
             BREAK EVEN INTEGER,
             description TEXT
@@ -74,7 +74,7 @@ def initialize_data(conn):
     cursor.execute(
         """
         INSERT INTO inventory
-            (PRODUCT, PRICE, units_sold, units_left, COST PRICE, BREAK EVEN, description)
+            (PRODUCT, PRICE, UNITS SOLD, UNITS LEFT, COST PRICE, BREAK EVEN, description)
         VALUES
             -- PREMIER LEAGUE
             ('LIVERPOOL (HOME)', 250.00, 115, 15, 125.00, 16, 'Hydrating bottled water'),
@@ -127,9 +127,9 @@ def initialize_data(conn):
             ('JUVENTUS (HOME)', 250.00, 17, 20, 125.00, 10, 'Assorted lottery tickets'),
             ('JUVENTUS (AWAY)', 250.00, 17, 20, 125.00, 10, 'Assorted lottery tickets'),
             ('JUVENTUS (THIRD KIT)', 250.00, 17, 20, 125.00, 10, 'Assorted lottery tickets'),
-            ('INTER (HOME)', 250.00, 22, 20, 125.00, 5, 'Daily newspaper')
-            ('INTER (AWAY)', 250.00, 22, 20, 125.00, 5, 'Daily newspaper')
-            ('INTER (THIRD KIT)', 250.00, 22, 20, 125.00, 5, 'Daily newspaper') 
+            ('INTER (HOME)', 250.00, 22, 20, 125.00, 5, 'Daily newspaper'),
+            ('INTER (AWAY)', 250.00, 22, 20, 125.00, 5, 'Daily newspaper'),
+            ('INTER (THIRD KIT)', 250.00, 22, 20, 125.00, 5, 'Daily newspaper')
 
         """
     )
@@ -288,10 +288,10 @@ st.button(
 ""
 
 # %%
-st.subheader("Units left", divider="red")
+st.subheader("UNITS LEFT", divider="red")
 
 # %%
-need_to_reorder = df[df["units_left"] < df["BREAK EVEN"]].loc[:, "PRODUCT"]
+need_to_reorder = df[df["UNITS LEFT"] < df["BREAK EVEN"]].loc[:, "PRODUCT"]
 
 # %%
 if len(need_to_reorder) > 0:
@@ -311,7 +311,7 @@ st.altair_chart(
         orient="horizontal",
     )
     .encode(
-        x="units_left",
+        x="UNITS LEFT",
         y="PRODUCT",
     )
     # Layer 2: Chart showing the reorder point.
@@ -353,7 +353,7 @@ st.altair_chart(
     alt.Chart(df)
     .mark_bar(orient="horizontal")
     .encode(
-        x="units_sold",
+        x="UNITS SOLD",
         y=alt.Y("PRODUCT").sort("-x"),
     ),
     use_container_width=True,
